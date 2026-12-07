@@ -17,6 +17,7 @@ describe("http status utility", () => {
   it("keeps the shared status utility immutable", () => {
     expect.hasAssertions();
     expect(httpStatus).toBeTypeOf("object");
+
     assert(Object.isFrozen(httpStatus));
   });
 
@@ -29,7 +30,9 @@ describe("http status utility", () => {
 
   it.each(testData)("code lookups for $name", ({ name, phrase }) => {
     expect.hasAssertions();
+
     const code = httpStatus.codeFromPhrase(phrase);
+
     expect(httpStatus.nameFromCode(code)).toBe(name);
     expect(httpStatus.phraseFromCode(code)).toBe(phrase);
   });

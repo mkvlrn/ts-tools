@@ -50,18 +50,22 @@ describe("default Error type", () => {
   it("ok result", () => {
     // Act
     expect.hasAssertions();
+
     const result = division(DIVIDEND, DIVISOR);
     // Assert
     assert(!result.isError);
+
     expect(result.value).toBe(QUOTIENT);
   });
 
   it("error result", () => {
     // Act
     expect.hasAssertions();
+
     const result = division(DIVIDEND, ZERO);
     // Assert
     assert(result.isError);
+
     expect(result.error).toBeInstanceOf(Error);
     expect(result.error.message).toBe("cannot divide by zero");
   });
@@ -71,18 +75,22 @@ describe("custom error", () => {
   it("ok result", async () => {
     // Act
     expect.hasAssertions();
+
     const result = await longRunning(false);
     // Assert
     assert(!result.isError);
+
     expect(result.value).toBe(SUCCESS_VALUE);
   });
 
   it("error result", async () => {
     // Act
     expect.hasAssertions();
+
     const result = await longRunning(true);
     // Assert
     assert(result.isError);
+
     expect(result.error).toBeInstanceOf(CustomError);
     expect(result.error.message).toBe("wrong");
     expect(result.error.customField).toBe(CUSTOM_ERROR_VALUE);
